@@ -1,0 +1,53 @@
+<header><strong>◒ &nbsp; Harbor</strong><span>LOCAL PRACTICE</span>
+@if(account){<button (click)="signOut()">Sign out · {{account.id}}</button>}</header>
+<main>
+@if(!account){
+  <article class="login"><small>Harbor cooperative</small>
+    <h1>Open a test session</h1>
+    <p>Use a fictional identity to reproduce a support ticket.</p>
+    <nav>@for(name of ['ana','ben','cy','ops'];track name){
+      <button (click)="email=name+'@lab.test'">{{name}} {{name==='ops'?'· staff':''}}</button>
+    }</nav>
+    <form (ngSubmit)="login()">
+      <label>Email<input name="email" [(ngModel)]="email" required></label>
+      <label>Password<input type="password" name="password" [(ngModel)]="password" required></label>
+      <button class="primary">Sign in</button>
+    </form>
+    <p class="error">{{error}}</p>
+  </article>
+} @else {
+  <small>{{account.role}} · {{account.id}}</small>
+  <h1>Wallet console</h1>
+  <nav>@for(t of tabs;track t){<button [class.active]="tab===t" (click)="select(t)">{{t}}</button>}</nav>
+  <div class="grid"><article>
+    <h2>{{focus ? focus+' · statement' : tab}}</h2>
+    @if(tab==='statement'||tab==='summary'||focus){
+      <div class="line"><label>From<input [(ngModel)]="from"></label><label>To<input [(ngModel)]="to"></label></div>
+      @if(focus){<button (click)="select('staff/wallets')">Back to wallets</button>}
+    }
+    @if(actions[tab] || tab==='payments'){
+      <p>{{tips[tab] || 'Use a new reference for a new payment. Reuse a reference to test retries.'}}</p>
+      <div class="line"><label>{{tab==='payments'?'Recipient':'Label / ID'}}<input [(ngModel)]="label"></label>
+        <label>Cents<input type="number" [(ngModel)]="cents"></label></div>
+      @if(tab==='payments'){<label>Reference<input [(ngModel)]="reference"></label>}
+      <button class="primary" (click)="submit()">{{tab==='payments'?'Send':'Create'}}</button>
+    }
+    <button (click)="reload()">Refresh</button>
+    <p>Refresh after a write to compare the response with stored data. For today’s payments, change the statement dates.</p>
+    @for(row of rows;track row.id){
+      <section>
+        @if(tab==='statement'||focus){<pre>{{row | json}}</pre>}
+        @else{
+          <b>{{row.label || row.email}} · {{row.cents}}¢</b> {{row.state}}
+          <div>@for(action of actions[tab] || ['statement','archive'];track action){
+            <button (click)="act(row,action)">{{action}}</button>
+          }</div>
+        }
+      </section>
+    }
+  </article>
+  <aside><small>Latest response</small><h3>{{status}}</h3>
+    @if(error){<p class="error">{{error}}</p>}<pre>{{result | json}}</pre>
+  </aside></div>
+}
+</main>

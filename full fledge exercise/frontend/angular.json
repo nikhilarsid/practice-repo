@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "cli": {"analytics":false},
+  "projects": {
+    "harbor": {
+      "projectType": "application", "root":"", "sourceRoot":"src",
+      "architect": {
+        "build": {
+          "builder":"@angular/build:application",
+          "options": {
+            "outputPath":"dist/harbor", "index":"src/index.html",
+            "browser":"src/main.ts", "polyfills":["zone.js"],
+            "tsConfig":"tsconfig.json","styles":["src/styles.css"]
+          }
+        },
+        "serve":{"builder":"@angular/build:dev-server","options":{"buildTarget":"harbor:build","host":"127.0.0.1"}}
+      }
+    }
+  }
+}
